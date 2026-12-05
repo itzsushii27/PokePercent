@@ -16,7 +16,7 @@
                 <p class="text-sm text-slate-400 mt-1">Zero Self-Attribution Engine: Direct/residual damage, screens, burn, item stripping, adverse triggers, teammate heals, Life-Debt, &amp; turn control.</p>
             </div>
             <div class="bg-slate-900 px-4 py-2 rounded-lg border border-slate-800 text-xs font-mono text-emerald-300">
-                1 Point = 1% PokéPercent | Strict No Self-Points
+                1 Point = 1% PokéPercent | Top 2 Move Threshold: ≥ 50%
             </div>
         </header>
 
@@ -56,10 +56,10 @@
                 <div>
                     <h2 class="text-xs font-bold uppercase text-emerald-400 mb-3 tracking-wider">Zero Self-Attribution Rules</h2>
                     <ul class="space-y-1.5 text-xs text-slate-300">
-                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>No Self-Padding:</strong> Self-heals, self-recoil (Life Orb/Flare Blitz), self-boosts, &amp; self-screens yield <strong>0%</strong> personal credit.</li>
-                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Adverse Triggers:</strong> Triggering enemy Weakness Policy, Defiant/Competitive, or Water Absorb deducts points from the attacker.</li>
-                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Item &amp; Barrier Disruption:</strong> Knock Off item stripping, screen breaking, &amp; hazard removal award future-impact points.</li>
-                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Ally Synergy:</strong> Teammate heals, Life-Debt 50/50 splits, Helping Hand, &amp; ally screen/burn saves credit the supporter.</li>
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>No Self-Padding:</strong> Self-heals, self-recoil, self-boosts, &amp; self-screens yield <strong>0%</strong> personal credit.</li>
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Adverse Triggers:</strong> Triggering enemy Weakness Policy, Defiant/Competitive, or Water Absorb deducts points.</li>
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Item &amp; Barrier Disruption:</strong> Knock Off stripping, screen breaking, &amp; hazard removal award value.</li>
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Ally Synergy:</strong> Teammate heals, Life-Debt splits, Helping Hand, &amp; screen saves credit the supporter.</li>
                     </ul>
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-500 font-mono">
@@ -531,7 +531,7 @@
                     const signed = tag === '-boost' ? `+${stages}` : `-${stages}`;
                     const fromPart = parts.find(p => p.startsWith('[from] '));
 
-                    if (species && roster[side][species]) {
+                    if (species && roster[side][species] && lastAction.species !== species) {
                         roster[side][species].events.statChanges.add(`${stat.toUpperCase()} ${signed}`);
                     }
 
@@ -856,7 +856,7 @@
 
             if (entries.length > 1) {
                 const [top2Name, top2Val] = entries[1];
-                if (top1Val < 2.0 * top2Val) {
+                if (top1Val <= 2.0 * top2Val) {
                     const color2 = top2Val >= 0 ? 'text-slate-400' : 'text-rose-400';
                     output += `<br><span class="text-slate-300">${top2Name}</span> <span class="${color2}">(${top2Val.toFixed(1)}%)</span>`;
                 }
