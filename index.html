@@ -856,7 +856,7 @@
 
             if (entries.length > 1) {
                 const [top2Name, top2Val] = entries[1];
-                if (top1Val < 1.5 * top2Val) {
+                if (top1Val < 2.0 * top2Val) {
                     const color2 = top2Val >= 0 ? 'text-slate-400' : 'text-rose-400';
                     output += `<br><span class="text-slate-300">${top2Name}</span> <span class="${color2}">(${top2Val.toFixed(1)}%)</span>`;
                 }
