@@ -13,7 +13,7 @@
         <header class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-800 pb-4 gap-4">
             <div>
                 <h1 class="text-3xl font-extrabold tracking-tight text-emerald-400">PokéPercent Dashboard</h1>
-                <p class="text-sm text-slate-400 mt-1">Zero Self-Attribution Engine: Direct/residual damage, screens, burn, item stripping, adverse triggers, teammate heals, Life-Debt, &amp; turn denial.</p>
+                <p class="text-sm text-slate-400 mt-1">Zero Self-Attribution Engine: Direct/residual damage, screens, burn, item stripping, adverse triggers, teammate heals, Life-Debt, &amp; turn denial splits.</p>
             </div>
             <div class="bg-slate-900 px-4 py-2 rounded-lg border border-slate-800 text-xs font-mono text-emerald-300">
                 1 Point = 1% PokéPercent | Top 2 Move Threshold: ≥ 50%
@@ -57,7 +57,7 @@
                     <h2 class="text-xs font-bold uppercase text-emerald-400 mb-3 tracking-wider">Zero Self-Attribution Rules</h2>
                     <ul class="space-y-1.5 text-xs text-slate-300">
                         <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>No Self-Padding:</strong> Self-heals, self-recoil, self-boosts, &amp; self-screens yield <strong>0%</strong> personal credit.</li>
-                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Turn Denial Bonus:</strong> Full paralysis / status lockouts award the attacking side credit for the immobilized turn.</li>
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Turn Denial Split:</strong> If a status/condition stops a Pokémon from acting, the inflicter gets <strong>50%</strong> of the points from attacks hitting it that turn.</li>
                         <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Item &amp; Barrier Disruption:</strong> Knock Off stripping, screen breaking, &amp; hazard removal award value.</li>
                         <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Ally Synergy:</strong> Teammate heals, Life-Debt splits, Helping Hand, &amp; screen saves credit the supporter.</li>
                     </ul>
@@ -127,7 +127,7 @@
             'Psychic Fangs', 'Raging Bull', 'Sucker Punch', 'Extreme Speed', 'Iron Head', 'Play Rough', 'Outrage',
             'Dragon Claw', 'Brave Bird', 'Acrobatics', 'Poltergeist', 'Shadow Sneak', 'Aqua Jet', 'Bullet Punch',
             'Mach Punch', 'Ice Spinner', 'Triple Axel', 'Drain Punch', 'Wood Hammer', 'Grassy Glide', 'Ivy Cudgel',
-            'Kowtow Cleave', 'Population Bomb', 'Tera Blast', 'Wild Charge', 'Supercell Slam', 'High Horsepower'
+            'Kowtow Cleave', 'Population Bomb', 'Tera Blast', 'Wild Charge', 'Supercell Slam', 'High Horsepower', 'Fake Out', 'Iron Head', 'Rock Slide'
         ]);
 
         const HAZARD_NAMES = new Set(['Stealth Rock', 'Spikes', 'Toxic Spikes', 'Sticky Web']);
@@ -232,6 +232,7 @@
             let redirectedBy = {};
             let teamGuard = {};
             let allyDefDebuff = {};
+            let turnDeniedBy = {}; // Tracks targetKey -> { side, species, move, reason } for the current turn
             let lastAction = { side: null, species: null, move: null, slot: null, targetSlot: null };
 
             function ensureMon(side, species, nickname = null) {
@@ -352,6 +353,7 @@
                     helpingHand = {};
                     redirectedBy = {};
                     teamGuard = {};
+                    turnDeniedBy = {}; // Reset turn denial trackers each new turn
                     Object.entries(activeSlot).forEach(([slot, species]) => {
                         const side = slot.slice(0, 2);
                         if (species && roster[side][species]) {
@@ -364,6 +366,7 @@
                     if (oldSpecies) {
                         delete lifeDebt[`${side}:${oldSpecies}`];
                         delete allyDefDebuff[`${side}:${oldSpecies}`];
+                        delete turnDeniedBy[`${side}:${oldSpecies}`];
                     }
                     const species = parts[3].split(',')[0].trim();
                     const hp = parseHpPercent(parts[4]);
@@ -621,18 +624,24 @@
                     const reason = parts[3];
                     const targetKey = `${side}:${targetSpecies}`;
                     
-                    // USER RULE: If a mon is unable to move (full para, sleep, freeze), 
-                    // award the opposing active Pokémon credit (half a standard turn value, e.g., 5.0 points)
-                    const opposingSide = side === 'p1' ? 'p2' : 'p1';
-                    // Find active mon on opposing side
-                    let oppSpecies = null;
-                    Object.entries(activeSlot).forEach(([sKey, sVal]) => {
-                        if (sKey.startsWith(opposingSide) && sVal) oppSpecies = sVal;
-                    });
+                    // Identify who inflicted the status or condition (e.g., par, frz, slp, flinch, Attracted)
+                    let denier = null;
+                    if (statusInflicter[targetKey] && statusInflicter[targetKey].side !== side) {
+                        denier = statusInflicter[targetKey];
+                    } else if (residualSource[`${targetKey}:${reason}`] && residualSource[`${targetKey}:${reason}`].side !== side) {
+                        denier = residualSource[`${targetKey}:${reason}`];
+                    } else if (reason === 'flinch' && lastAction.side && lastAction.side !== side && lastAction.species) {
+                        denier = { side: lastAction.side, species: lastAction.species, move: lastAction.move };
+                    }
 
-                    if (opposingSide && oppSpecies) {
-                        addCredit(opposingSide, oppSpecies, `Turn Denial (${reason.toUpperCase()})`, 5.0, targetKey, side, targetSpecies);
-                        roster[opposingSide][oppSpecies].events.assists.add(`Turn Denial (${reason.toUpperCase()})`);
+                    if (denier) {
+                        turnDeniedBy[targetKey] = {
+                            denierSide: denier.side,
+                            denierSpecies: denier.species,
+                            denierMove: denier.move,
+                            reason: reason.toUpperCase()
+                        };
+                        roster[denier.side][denier.species].events.assists.add(`Turn Denial (${reason.toUpperCase()})`);
                     }
                 } else if (tag === '-damage') {
                     const { slot, side } = parseSlot(parts[2]);
@@ -731,7 +740,14 @@
                             }
                         }
 
-                        if (lifeDebt[attackerKey] && lifeDebt[attackerKey].saviorSpecies !== attSpecies) {
+                        // TURN DENIAL 50/50 SPLIT: If the target was prevented from moving this turn, 
+                        // the Pokémon that inflicted the status/condition gets half of the attack's points
+                        if (turnDeniedBy[targetKey] && turnDeniedBy[targetKey].denierSide === attSide && turnDeniedBy[targetKey].denierSpecies !== attSpecies) {
+                            const denier = turnDeniedBy[targetKey];
+                            const half = remainingPool * 0.5;
+                            addCredit(attSide, attSpecies, moveName, half, targetKey, side, targetSpecies);
+                            addCredit(denier.denierSide, denier.denierSpecies, `${denier.denierMove} (Turn Denial Assist)`, half, targetKey, side, targetSpecies);
+                        } else if (lifeDebt[attackerKey] && lifeDebt[attackerKey].saviorSpecies !== attSpecies) {
                             const savior = lifeDebt[attackerKey];
                             const half = remainingPool * 0.5;
                             addCredit(attSide, attSpecies, moveName, half, targetKey, side, targetSpecies);
@@ -835,6 +851,7 @@
                     const targetKey = `${side}:${faintedSpecies}`;
                     delete damageLedger[targetKey];
                     delete lifeDebt[targetKey];
+                    delete turnDeniedBy[targetKey];
 
                     if (lastAction.side && lastAction.species && lastAction.side !== side) {
                         roster[lastAction.side][lastAction.species].events.kos += 1;
