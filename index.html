@@ -13,23 +13,35 @@
         <header class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-800 pb-4 gap-4">
             <div>
                 <h1 class="text-3xl font-extrabold tracking-tight text-emerald-400">PokéPercent Dashboard</h1>
-                <p class="text-sm text-slate-400 mt-1">Full-spectrum HP attribution: Direct/Residual damage, Screens, Burn, Multipliers, Teammate Heals, Life-Debt, Hazard/Screen Removal &amp; Turn Control.</p>
+                <p class="text-sm text-slate-400 mt-1">Zero Self-Attribution Engine: Direct/residual damage, screens, burn, item stripping, adverse triggers, teammate heals, Life-Debt, &amp; turn control.</p>
             </div>
             <div class="bg-slate-900 px-4 py-2 rounded-lg border border-slate-800 text-xs font-mono text-emerald-300">
-                1 Point = 1% PokéPercent | Top Move Threshold: &lt;1.5x
+                1 Point = 1% PokéPercent | Strict No Self-Points
             </div>
         </header>
 
         <!-- Input & Controls -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div class="lg:col-span-2 bg-slate-900 p-5 rounded-xl border border-slate-800 shadow-lg flex flex-col space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <label for="fileUpload" class="text-sm font-semibold text-slate-200">Upload Showdown Replay (.html / .txt):</label>
-                    <input type="file" id="fileUpload" accept=".html,.htm,.txt" onchange="handleFileUpload(event)" 
-                           class="text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-600/20 file:text-emerald-400 hover:file:bg-emerald-600/30 cursor-pointer" />
+                
+                <!-- Drag and Drop Dropzone -->
+                <div id="dropZone" 
+                     ondragover="handleDragOver(event)" 
+                     ondragleave="handleDragLeave(event)" 
+                     ondrop="handleDrop(event)"
+                     class="border-2 border-dashed border-slate-700 hover:border-emerald-500 bg-slate-950/50 rounded-xl p-6 text-center transition-all cursor-pointer flex flex-col items-center justify-center space-y-2">
+                    <svg class="w-8 h-8 text-emerald-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                    </svg>
+                    <p class="text-sm font-semibold text-slate-200">Drag &amp; Drop your Showdown replay file here</p>
+                    <p class="text-xs text-slate-400">Supports .html and .txt replay exports</p>
+                    <label class="mt-2 inline-block bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 text-xs font-bold px-4 py-1.5 rounded-lg cursor-pointer transition-all">
+                        Browse File
+                        <input type="file" id="fileUpload" accept=".html,.htm,.txt" onchange="handleFileUpload(event)" class="hidden" />
+                    </label>
                 </div>
 
-                <textarea id="replayInput" rows="7" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs text-slate-300 focus:outline-none focus:border-emerald-500 font-mono resize-none" placeholder="Or paste the full Showdown .html file source or |switch| / |-damage| battle log here..."></textarea>
+                <textarea id="replayInput" rows="5" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs text-slate-300 focus:outline-none focus:border-emerald-500 font-mono resize-none" placeholder="Or paste the full Showdown .html file source or |switch| / |-damage| battle log here..."></textarea>
 
                 <div class="flex justify-between items-center">
                     <span id="playerMeta" class="text-xs text-slate-400 font-mono">Format: Ready</span>
@@ -42,12 +54,12 @@
             <!-- Specification Card -->
             <div class="bg-slate-900 p-5 rounded-xl border border-slate-800 shadow-lg flex flex-col justify-between">
                 <div>
-                    <h2 class="text-xs font-bold uppercase text-emerald-400 mb-3 tracking-wider">Master Engine Coverage</h2>
+                    <h2 class="text-xs font-bold uppercase text-emerald-400 mb-3 tracking-wider">Zero Self-Attribution Rules</h2>
                     <ul class="space-y-1.5 text-xs text-slate-300">
-                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Past Damage:</strong> Lowest-contributor healing drains &amp; screen-shattering (Brick Break, Psychic Fangs, Defog).</li>
-                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Present Damage:</strong> Helping Hand, Weather/Terrain, Ally Debuffs, &amp; Speed/Turn-Denial 20% slices.</li>
-                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Future Damage:</strong> Hazards, Status, Life-Debt 50/50 splits on rescued allies, &amp; teammate heals.</li>
-                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Negated Damage:</strong> Reflect, Light Screen, Aurora Veil, Burn physical halving, &amp; Redirects/Wide Guard.</li>
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>No Self-Padding:</strong> Self-heals, self-recoil (Life Orb/Flare Blitz), self-boosts, &amp; self-screens yield <strong>0%</strong> personal credit.</li>
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Adverse Triggers:</strong> Triggering enemy Weakness Policy, Defiant/Competitive, or Water Absorb deducts points from the attacker.</li>
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Item &amp; Barrier Disruption:</strong> Knock Off item stripping, screen breaking, &amp; hazard removal award future-impact points.</li>
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Ally Synergy:</strong> Teammate heals, Life-Debt 50/50 splits, Helping Hand, &amp; ally screen/burn saves credit the supporter.</li>
                     </ul>
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-500 font-mono">
@@ -122,10 +134,39 @@
         const SCREEN_NAMES = new Set(['Reflect', 'Light Screen', 'Aurora Veil']);
         const REDIRECT_MOVES = new Set(['Follow Me', 'Rage Powder', 'Spotlight']);
         const TEAM_BLOCK_MOVES = new Set(['Wide Guard', 'Quick Guard', 'Mat Block', 'Crafty Shield']);
+        const HIGH_VALUE_ITEMS = new Set([
+            'Leftovers', 'Heavy-Duty Boots', 'Choice Band', 'Choice Specs', 'Choice Scarf',
+            'Life Orb', 'Assault Vest', 'Eviolite', 'Rocky Helmet', 'Booster Energy', 'Sitrus Berry', 'Focus Sash'
+        ]);
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('dropZone').classList.add('border-emerald-400', 'bg-emerald-950/20');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('dropZone').classList.remove('border-emerald-400', 'bg-emerald-950/20');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('dropZone').classList.remove('border-emerald-400', 'bg-emerald-950/20');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                processFile(files[0]);
+            }
+        }
 
         function handleFileUpload(event) {
             const file = event.target.files[0];
-            if (!file) return;
+            if (file) processFile(file);
+        }
+
+        function processFile(file) {
             const reader = new FileReader();
             reader.onload = function(e) {
                 document.getElementById('replayInput').value = e.target.result;
@@ -170,31 +211,28 @@
             let isDoubles = false;
 
             const roster = { p1: {}, p2: {} };
-            const activeSlot = {};       // slot -> species
-            const currentHp = {};        // slot -> float (0-100)
-            const monStatus = {};        // 'p1:Species' -> 'brn' | 'par' | 'psn' | 'tox' | 'frz' | 'slp'
-            const damageLedger = {};     // 'p1:Species' -> [ { attackerSide, attackerSpecies, sourceMove, amount } ]
-            const statusInflicter = {};  // 'p1:Species' -> { side, species, move }
-            const residualSource = {};   // 'p1:Species:Effect' -> { side, species, move }
-            const lifeDebt = {};         // 'p1:Species' -> { saviorSide, saviorSpecies, saviorMove }
+            const activeSlot = {};
+            const currentHp = {};
+            const monStatus = {};
+            const damageLedger = {};
+            const statusInflicter = {};
+            const residualSource = {};
+            const lifeDebt = {};
 
-            // Side-wide states
-            const hazards = { p1: {}, p2: {} }; // side -> { hazardName: { side, species, layers } }
-            const screens = { p1: {}, p2: {} }; // side -> { screenName: { side, species } }
-            const speedControl = { p1: null, p2: null }; // Tailwind / Trick Room
+            const hazards = { p1: {}, p2: {} };
+            const screens = { p1: {}, p2: {} };
+            const speedControl = { p1: null, p2: null };
             const pledgeSea = { p1: null, p2: null };
-            const pendingWish = {};              // slot -> { casterSide, casterSpecies, move }
+            const pendingWish = {};
 
-            // Field states
             const weatherState = { type: null, side: null, species: null };
             const terrainState = { type: null, side: null, species: null };
 
-            // Turn-scoped states
-            let helpingHand = {}; // targetSlot -> { helperSide, helperSpecies }
-            let redirectedBy = {}; // side -> { side, species, move }
-            let teamGuard = {};    // side -> { side, species, move }
-            let allyDefDebuff = {}; // 'p1:Species' -> { debufferSide, debufferSpecies, move, factor }
-            let lastAction = { side: null, species: null, move: null, slot: null, targets: [] };
+            let helpingHand = {};
+            let redirectedBy = {};
+            let teamGuard = {};
+            let allyDefDebuff = {};
+            let lastAction = { side: null, species: null, move: null, slot: null, targetSlot: null };
 
             function ensureMon(side, species, nickname = null) {
                 if (!roster[side][species]) {
@@ -214,6 +252,8 @@
                             screenBlocks: 0,
                             burnBlocks: 0,
                             teammateHeals: 0,
+                            itemsStripped: new Set(),
+                            adverseTriggers: new Set(),
                             assists: new Set(),
                             redirects: 0,
                             pivots: 0,
@@ -229,18 +269,21 @@
                 return roster[side][species];
             }
 
-            function addCredit(side, species, moveName, amount, targetKey = null) {
-                if (!side || !species || amount <= 0.001) return;
-                const mon = ensureMon(side, species);
+            function addCredit(actorSide, actorSpecies, moveName, amount, targetKey = null, targetSide = null, targetSpecies = null) {
+                if (!actorSide || !actorSpecies || Math.abs(amount) <= 0.001) return;
+                if (targetSide === actorSide && targetSpecies === actorSpecies) return;
+                if (targetKey === `${actorSide}:${actorSpecies}`) return;
+
+                const mon = ensureMon(actorSide, actorSpecies);
                 mon.score += amount;
                 const cleanMove = moveName || 'Indirect / Residual';
                 mon.moves[cleanMove] = (mon.moves[cleanMove] || 0) + amount;
 
-                if (targetKey) {
+                if (targetKey && amount > 0) {
                     if (!damageLedger[targetKey]) damageLedger[targetKey] = [];
                     damageLedger[targetKey].push({
-                        attackerSide: side,
-                        attackerSpecies: species,
+                        attackerSide: actorSide,
+                        attackerSpecies: actorSpecies,
                         sourceMove: cleanMove,
                         amount: amount
                     });
@@ -254,6 +297,8 @@
                 for (let slice of damageLedger[targetKey]) {
                     if (remaining <= 0.001) break;
                     if (slice.amount <= 0.001) continue;
+                    if (`${slice.attackerSide}:${slice.attackerSpecies}` === targetKey) continue;
+
                     const deduct = Math.min(slice.amount, remaining);
                     slice.amount -= deduct;
                     remaining -= deduct;
@@ -317,7 +362,6 @@
                     const { slot, side, nick } = parseSlot(parts[2]);
                     const oldSpecies = activeSlot[slot];
                     if (oldSpecies) {
-                        // Reset life-debt when switching out (per-life rule)
                         delete lifeDebt[`${side}:${oldSpecies}`];
                         delete allyDefDebuff[`${side}:${oldSpecies}`];
                     }
@@ -359,11 +403,26 @@
                             pendingWish[slot] = { casterSide: side, casterSpecies: species, move: 'Wish' };
                         }
                     }
+                } else if (tag === '-enditem') {
+                    const { slot, side } = parseSlot(parts[2]);
+                    const targetSpecies = activeSlot[slot];
+                    const itemName = parts[3].trim();
+                    const fromPart = parts.find(p => p.startsWith('[from] '));
+
+                    if (targetSpecies && fromPart && fromPart.includes('move:')) {
+                        const moveUsed = fromPart.replace('[from] move: ', '').trim();
+                        if (lastAction.side && lastAction.side !== side && lastAction.species) {
+                            const mon = roster[lastAction.side][lastAction.species];
+                            mon.events.itemsStripped.add(`${itemName} (${moveUsed})`);
+                            const stripBonus = HIGH_VALUE_ITEMS.has(itemName) ? 10.0 : 5.0;
+                            addCredit(lastAction.side, lastAction.species, `${moveUsed} (Stripped ${itemName})`, stripBonus, null, side, targetSpecies);
+                        }
+                    }
                 } else if (tag === '-singleturn') {
                     const { slot, side } = parseSlot(parts[2]);
                     const effect = parts[3].replace('move: ', '').trim();
                     const species = activeSlot[slot];
-                    if (effect === 'Helping Hand' && lastAction.side === side && lastAction.species) {
+                    if (effect === 'Helping Hand' && lastAction.side === side && lastAction.species && lastAction.species !== species) {
                         helpingHand[slot] = { helperSide: lastAction.side, helperSpecies: lastAction.species };
                         roster[lastAction.side][lastAction.species].events.assists.add('Helping Hand');
                     } else if (REDIRECT_MOVES.has(effect) && species) {
@@ -415,7 +474,6 @@
                 } else if (tag === '-sidestart') {
                     const side = parts[2].split(':')[0].trim();
                     const condName = parts[3].replace('move: ', '').trim();
-                    const oppSide = side === 'p1' ? 'p2' : 'p1';
 
                     if (condName === 'Fire Pledge') {
                         pledgeSea[side] = { side: lastAction.side, species: lastAction.species, move: 'Fire/Grass Pledge' };
@@ -444,24 +502,20 @@
                         removerSpecies = activeSlot[parsed.slot];
                     }
 
-                    // 1. Hazard Removal credit (future damage prevented)
                     if (HAZARD_NAMES.has(condName) && hazards[side][condName]) {
                         delete hazards[side][condName];
                         if (removerSide === side && removerSpecies && roster[removerSide][removerSpecies]) {
                             const mon = roster[removerSide][removerSpecies];
                             mon.events.hazardRemoval.add(`${condName} (${removerMove || 'Clear'})`);
-                            // Award hazard-prevention value: 12.5% per cleared hazard type
                             addCredit(removerSide, removerSpecies, `${removerMove || 'Hazard Clear'} (Hazards Cleared)`, 12.5);
                         }
                     }
 
-                    // 2. Screen Breaking credit (future damage enabled by shattering opponent screens)
                     if (SCREEN_NAMES.has(condName) && screens[side][condName]) {
                         delete screens[side][condName];
                         if (removerSide && removerSide !== side && removerSpecies && roster[removerSide][removerSpecies]) {
                             const mon = roster[removerSide][removerSpecies];
                             mon.events.screenBreaks.add(`${condName} (${removerMove || 'Break'})`);
-                            // Award screen-shatter value: 15% per shattered screen
                             addCredit(removerSide, removerSpecies, `${removerMove || 'Screen Break'} (Shattered ${condName})`, 15.0);
                         }
                     }
@@ -475,12 +529,31 @@
                     const stat = parts[3];
                     const stages = parseInt(parts[4] || '1', 10);
                     const signed = tag === '-boost' ? `+${stages}` : `-${stages}`;
+                    const fromPart = parts.find(p => p.startsWith('[from] '));
 
                     if (species && roster[side][species]) {
                         roster[side][species].events.statChanges.add(`${stat.toUpperCase()} ${signed}`);
                     }
 
-                    // Track opponent defense drops caused by an ally (enabler multiplier for future hits)
+                    if (tag === '-boost' && lastAction.side && lastAction.side !== side && lastAction.species && species) {
+                        const isItemTrigger = fromPart && fromPart.includes('[from] item:');
+                        const isReactiveAbility = fromPart && (
+                            fromPart.includes('Defiant') ||
+                            fromPart.includes('Competitive') ||
+                            fromPart.includes('Justified') ||
+                            fromPart.includes('Rattled') ||
+                            fromPart.includes('Stamina') ||
+                            fromPart.includes('Steam Engine') ||
+                            fromPart.includes('Weak Armor')
+                        );
+                        if (isItemTrigger || isReactiveAbility) {
+                            const sourceLabel = fromPart.replace('[from] ', '').replace('item: ', '').replace('ability: ', '').trim();
+                            const penalty = -10.0 * stages;
+                            addCredit(lastAction.side, lastAction.species, `Triggered Enemy ${sourceLabel}`, penalty, null, side, species);
+                            roster[lastAction.side][lastAction.species].events.adverseTriggers.add(`Triggered ${species}'s ${sourceLabel}`);
+                        }
+                    }
+
                     if (tag === '-unboost' && (stat === 'def' || stat === 'spd') && lastAction.side && lastAction.side !== side && lastAction.species) {
                         const targetKey = `${side}:${species}`;
                         const mult = stages >= 2 ? 2.0 : 1.5;
@@ -497,12 +570,10 @@
                     const effect = parts[3].replace('move: ', '').trim();
                     const ofPart = parts.find(p => p.startsWith('[of] '));
 
-                    // Wide Guard / Quick Guard / Mat Block negating incoming damage
                     if (TEAM_BLOCK_MOVES.has(effect) && teamGuard[side] && targetSpecies) {
                         const guard = teamGuard[side];
                         if (guard.species !== targetSpecies) {
-                            // Prevented ~25% spread/priority damage on teammate
-                            addCredit(guard.side, guard.species, `${guard.move} (Blocked Hit)`, 25.0);
+                            addCredit(guard.side, guard.species, `${guard.move} (Protected Ally)`, 25.0, null, side, targetSpecies);
                         }
                     }
 
@@ -519,7 +590,7 @@
                     const { slot, side } = parseSlot(parts[2]);
                     const targetSpecies = activeSlot[slot];
                     const effect = parts[3].replace('move: ', '').trim();
-                    if (targetSpecies && lastAction.side && lastAction.species) {
+                    if (targetSpecies && lastAction.side && lastAction.species && lastAction.side !== side) {
                         residualSource[`${side}:${targetSpecies}:${effect}`] = {
                             side: lastAction.side,
                             species: lastAction.species,
@@ -545,7 +616,6 @@
                     const targetSpecies = activeSlot[slot];
                     delete monStatus[`${side}:${targetSpecies}`];
                 } else if (tag === 'cant') {
-                    // Full paralysis, freeze, sleep turn denial
                     const { slot, side } = parseSlot(parts[2]);
                     const targetSpecies = activeSlot[slot];
                     const reason = parts[3];
@@ -573,57 +643,50 @@
                     const ofPart = parts.find(p => p.startsWith('[of] '));
 
                     if (!fromPart) {
-                        // Direct move hit
                         const attSide = lastAction.side;
                         const attSpecies = lastAction.species;
                         const attSlot = lastAction.slot;
                         const moveName = lastAction.move;
 
-                        if (!attSide || !attSpecies || attSide === side) return;
+                        if (!attSide || !attSpecies || (attSide === side && attSpecies === targetSpecies)) return;
+                        if (attSide === side) return;
 
                         const attackerKey = `${attSide}:${attSpecies}`;
                         const phys = isPhysicalMove(moveName);
 
-                        // 1. Check Damage Prevented by Screens or Burn on the defender
                         const activeScr = hasActiveScreen(side, phys);
                         if (activeScr && activeScr.species !== targetSpecies) {
-                            // Screens reduce damage by 0.5x in Singles, 0.667x (2/3) in Doubles -> prevented = D * (1/mult - 1)
                             const mult = isDoubles ? (2 / 3) : 0.5;
                             const prevented = dmg * ((1 / mult) - 1);
-                            addCredit(activeScr.side, activeScr.species, `${activeScr.move} (Damage Prevented)`, prevented);
+                            addCredit(activeScr.side, activeScr.species, `${activeScr.move} (Ally Damage Prevented)`, prevented, null, side, targetSpecies);
                             roster[activeScr.side][activeScr.species].events.screenBlocks += prevented;
                         }
 
                         if (phys && monStatus[attackerKey] === 'brn' && moveName !== 'Facade') {
                             const burnInf = statusInflicter[attackerKey];
                             if (burnInf && burnInf.side === side && burnInf.species !== targetSpecies) {
-                                // Burn halves physical damage -> prevented equals actual damage D
-                                addCredit(burnInf.side, burnInf.species, `${burnInf.move} (Burn Damage Prevented)`, dmg);
+                                addCredit(burnInf.side, burnInf.species, `${burnInf.move} (Burn Saved Ally)`, dmg, null, side, targetSpecies);
                                 roster[burnInf.side][burnInf.species].events.burnBlocks += dmg;
                             }
                         }
 
-                        // Redirect credit if defender absorbed an attack aimed away from a teammate via Follow Me / Rage Powder
-                        if (redirectedBy[side] && redirectedBy[side].species === targetSpecies) {
-                            // Redirector prevented ~50% lethal splash/focus on partner
+                        if (isDoubles && redirectedBy[side] && redirectedBy[side].species === targetSpecies) {
                             addCredit(side, targetSpecies, `${redirectedBy[side].move} (Redirect Tank)`, dmg * 0.5);
                         }
 
-                        // 2. Order of Operations for Present & Future Damage Attribution
                         let remainingPool = dmg;
 
-                        // Step A: Multiplier Slice (Helping Hand = 1.5x, Weather/Terrain = 1.5x or 1.3x, Ally Def Debuff)
                         if (helpingHand[attSlot] && helpingHand[attSlot].helperSpecies !== attSpecies) {
                             const hh = helpingHand[attSlot];
                             const mult = 1.5;
                             const enablerSlice = dmg * (1 - (1 / mult));
                             remainingPool -= enablerSlice;
-                            addCredit(hh.helperSide, hh.helperSpecies, 'Helping Hand (Assist)', enablerSlice, targetKey);
+                            addCredit(hh.helperSide, hh.helperSpecies, 'Helping Hand (Assist)', enablerSlice, targetKey, side, targetSpecies);
                         } else if (allyDefDebuff[targetKey] && allyDefDebuff[targetKey].debufferSide === attSide && allyDefDebuff[targetKey].debufferSpecies !== attSpecies) {
                             const deb = allyDefDebuff[targetKey];
                             const enablerSlice = dmg * (1 - (1 / deb.factor));
                             remainingPool -= enablerSlice;
-                            addCredit(deb.debufferSide, deb.debufferSpecies, `${deb.move} (Def Drop Assist)`, enablerSlice, targetKey);
+                            addCredit(deb.debufferSide, deb.debufferSpecies, `${deb.move} (Def Drop Assist)`, enablerSlice, targetKey, side, targetSpecies);
                         } else if (weatherState.type && weatherState.side === attSide && weatherState.species !== attSpecies) {
                             const sunBoost = weatherState.type === 'SunnyDay' && ['Flamethrower', 'Flare Blitz', 'Fire Pledge', 'Heat Wave', 'Overheat', 'Sacred Fire'].includes(moveName);
                             const rainBoost = weatherState.type === 'RainDance' && ['Waterfall', 'Liquidation', 'Flip Turn', 'Surf', 'Hydro Pump', 'Wave Crash', 'Origin Pulse'].includes(moveName);
@@ -631,7 +694,7 @@
                                 const mult = 1.5;
                                 const enablerSlice = dmg * (1 - (1 / mult));
                                 remainingPool -= enablerSlice;
-                                addCredit(weatherState.side, weatherState.species, `${weatherState.type} (Weather Boost)`, enablerSlice, targetKey);
+                                addCredit(weatherState.side, weatherState.species, `${weatherState.type} (Weather Boost)`, enablerSlice, targetKey, side, targetSpecies);
                             }
                         } else if (terrainState.type && terrainState.side === attSide && terrainState.species !== attSpecies) {
                             const psyBoost = terrainState.type === 'Psychic Terrain' && ['Psychic', 'Expanding Force', 'Psyshock'].includes(moveName);
@@ -641,58 +704,64 @@
                                 const mult = 1.3;
                                 const enablerSlice = dmg * (1 - (1 / mult));
                                 remainingPool -= enablerSlice;
-                                addCredit(terrainState.side, terrainState.species, `${terrainState.type} (Terrain Boost)`, enablerSlice, targetKey);
+                                addCredit(terrainState.side, terrainState.species, `${terrainState.type} (Terrain Boost)`, enablerSlice, targetKey, side, targetSpecies);
                             }
                         }
 
-                        // Step B: Speed / Turn-Denial Control Slice (20% of total damage pool)
                         const sc = speedControl[attSide];
                         const targetStatus = monStatus[targetKey];
                         if (sc && sc.species !== attSpecies) {
                             const speedSlice = dmg * 0.20;
                             remainingPool -= speedSlice;
-                            addCredit(sc.side, sc.species, `${sc.move} (Speed Control)`, speedSlice, targetKey);
+                            addCredit(sc.side, sc.species, `${sc.move} (Speed Control)`, speedSlice, targetKey, side, targetSpecies);
                         } else if ((targetStatus === 'par' || targetStatus === 'frz' || targetStatus === 'slp') && statusInflicter[targetKey]) {
                             const inf = statusInflicter[targetKey];
                             if (inf.side === attSide && inf.species !== attSpecies) {
                                 const speedSlice = dmg * 0.20;
                                 remainingPool -= speedSlice;
-                                addCredit(inf.side, inf.species, `${inf.move} (${targetStatus.toUpperCase()} Control)`, speedSlice, targetKey);
+                                addCredit(inf.side, inf.species, `${inf.move} (${targetStatus.toUpperCase()} Control)`, speedSlice, targetKey, side, targetSpecies);
                             }
                         }
 
-                        // Step C: Life-Debt 50/50 Split if attacker only survived due to a teammate's heal/screen
                         if (lifeDebt[attackerKey] && lifeDebt[attackerKey].saviorSpecies !== attSpecies) {
                             const savior = lifeDebt[attackerKey];
                             const half = remainingPool * 0.5;
-                            addCredit(attSide, attSpecies, moveName, half, targetKey);
-                            addCredit(savior.saviorSide, savior.saviorSpecies, `${savior.saviorMove} (Life-Debt Assist)`, half, targetKey);
+                            addCredit(attSide, attSpecies, moveName, half, targetKey, side, targetSpecies);
+                            addCredit(savior.saviorSide, savior.saviorSpecies, `${savior.saviorMove} (Life-Debt Assist)`, half, targetKey, side, targetSpecies);
                         } else {
-                            addCredit(attSide, attSpecies, moveName, remainingPool, targetKey);
+                            addCredit(attSide, attSpecies, moveName, remainingPool, targetKey, side, targetSpecies);
                         }
 
                     } else {
-                        // Residual / Hazard / Item / Weather damage
                         const sourceRaw = fromPart.replace('[from] ', '').trim();
+                        if (sourceRaw === 'Recoil' || sourceRaw === 'item: Life Orb' || sourceRaw === 'item: Sticky Barb') {
+                            return;
+                        }
                         if (sourceRaw === 'psn' || sourceRaw === 'tox' || sourceRaw === 'brn') {
                             const inf = statusInflicter[targetKey];
-                            if (inf) addCredit(inf.side, inf.species, `${inf.move} (${sourceRaw.toUpperCase()})`, dmg, targetKey);
+                            if (inf && inf.side !== side) {
+                                addCredit(inf.side, inf.species, `${inf.move} (${sourceRaw.toUpperCase()})`, dmg, targetKey, side, targetSpecies);
+                            }
                         } else if (sourceRaw === 'Sandstorm' || sourceRaw === 'Hail' || sourceRaw === 'Snow') {
                             if (weatherState.side && weatherState.species && weatherState.side !== side) {
-                                addCredit(weatherState.side, weatherState.species, `${sourceRaw} Chip`, dmg, targetKey);
+                                addCredit(weatherState.side, weatherState.species, `${sourceRaw} Chip`, dmg, targetKey, side, targetSpecies);
                             }
                         } else if (sourceRaw.startsWith('item: Rocky Helmet') && ofPart) {
                             const holder = parseSlot(ofPart.replace('[of] ', ''));
                             const holderSpecies = activeSlot[holder.slot];
-                            if (holderSpecies) addCredit(holder.side, holderSpecies, 'Rocky Helmet', dmg, targetKey);
+                            if (holderSpecies && holder.side !== side) {
+                                addCredit(holder.side, holderSpecies, 'Rocky Helmet', dmg, targetKey, side, targetSpecies);
+                            }
                         } else if (sourceRaw === 'Fire Pledge' && pledgeSea[side]) {
                             const ps = pledgeSea[side];
-                            addCredit(ps.side, ps.species, 'Sea of Fire (Pledge)', dmg, targetKey);
+                            if (ps.side !== side) {
+                                addCredit(ps.side, ps.species, 'Sea of Fire (Pledge)', dmg, targetKey, side, targetSpecies);
+                            }
                         } else {
                             const cleanEffect = sourceRaw.replace('move: ', '');
                             const res = residualSource[`${side}:${targetSpecies}:${cleanEffect}`] || hazards[side][cleanEffect];
-                            if (res) {
-                                addCredit(res.side, res.species, res.move, dmg, targetKey);
+                            if (res && res.side !== side) {
+                                addCredit(res.side, res.species, res.move, dmg, targetKey, side, targetSpecies);
                             }
                         }
                     }
@@ -711,10 +780,15 @@
                     const ofPart = parts.find(p => p.startsWith('[of] '));
 
                     if (healed > 0.001) {
-                        // Deduct healed HP from opponent's damage ledger (lowest contributor first)
                         applyHealingDeduction(targetKey, healed);
 
-                        // Check if healed by a TEAMMATE (Wish, Heal Pulse, Pollen Puff, Floral Healing, Lunar Blessing, Jungle Healing, Life Dew)
+                        if (fromPart && fromPart.includes('ability:') && lastAction.side && lastAction.side !== side && lastAction.species) {
+                            const abilityName = fromPart.replace('[from] ability: ', '').trim();
+                            addCredit(lastAction.side, lastAction.species, `Healed Enemy (${abilityName})`, -healed, null, side, targetSpecies);
+                            roster[lastAction.side][lastAction.species].events.adverseTriggers.add(`Healed ${targetSpecies} (${abilityName})`);
+                            return;
+                        }
+
                         let healerSide = null;
                         let healerSpecies = null;
                         let healMove = null;
@@ -736,8 +810,7 @@
                         }
 
                         if (healerSide === side && healerSpecies && healerSpecies !== targetSpecies) {
-                            // Teammate healed an ally! Credit ally-support value + trigger Life-Debt if ally was in lethal range (<35% HP)
-                            addCredit(healerSide, healerSpecies, `${healMove} (Ally Heal)`, healed * 0.5);
+                            addCredit(healerSide, healerSpecies, `${healMove} (Ally Heal)`, healed * 0.5, null, side, targetSpecies);
                             roster[healerSide][healerSpecies].events.teammateHeals += healed;
                             if (prevHp <= 35) {
                                 lifeDebt[targetKey] = {
@@ -770,7 +843,7 @@
 
         function formatTopMoves(movesObj) {
             const entries = Object.entries(movesObj)
-                .filter(([_, val]) => val > 0.05)
+                .filter(([_, val]) => Math.abs(val) > 0.05)
                 .sort((a, b) => b[1] - a[1]);
 
             if (entries.length === 0) {
@@ -778,13 +851,14 @@
             }
 
             const [top1Name, top1Val] = entries[0];
-            let output = `<span class="text-slate-100 font-semibold">${top1Name}</span> <span class="text-emerald-400">(${top1Val.toFixed(1)}%)</span>`;
+            const color1 = top1Val >= 0 ? 'text-emerald-400' : 'text-rose-400';
+            let output = `<span class="text-slate-100 font-semibold">${top1Name}</span> <span class="${color1}">(${top1Val.toFixed(1)}%)</span>`;
 
             if (entries.length > 1) {
                 const [top2Name, top2Val] = entries[1];
-                // Display 2nd top move if top move is less than 1.5x more than the 2nd top move
                 if (top1Val < 1.5 * top2Val) {
-                    output += `<br><span class="text-slate-300">${top2Name}</span> <span class="text-slate-400">(${top2Val.toFixed(1)}%)</span>`;
+                    const color2 = top2Val >= 0 ? 'text-slate-400' : 'text-rose-400';
+                    output += `<br><span class="text-slate-300">${top2Name}</span> <span class="${color2}">(${top2Val.toFixed(1)}%)</span>`;
                 }
             }
             return output;
@@ -794,6 +868,9 @@
             const parts = [];
             if (mon.events.kos > 0) {
                 parts.push(`secured ${mon.events.kos} KO${mon.events.kos > 1 ? 's' : ''}`);
+            }
+            if (mon.events.itemsStripped.size > 0) {
+                parts.push(`stripped ${Array.from(mon.events.itemsStripped).join(' & ')}`);
             }
             if (mon.events.screenBreaks.size > 0) {
                 parts.push(`shattered opposing ${Array.from(mon.events.screenBreaks).join(' & ')}`);
@@ -805,10 +882,11 @@
                 parts.push(`deployed ${Array.from(mon.events.hazards).join(' & ')}`);
             }
             if (mon.events.screens.size > 0) {
-                parts.push(`set ${Array.from(mon.events.screens).join(' & ')} (${mon.events.screenBlocks.toFixed(1)}% prevented)`);
+                const savedText = mon.events.screenBlocks > 0.5 ? ` (${mon.events.screenBlocks.toFixed(1)}% saved for allies)` : '';
+                parts.push(`set ${Array.from(mon.events.screens).join(' & ')}${savedText}`);
             }
             if (mon.events.burnBlocks > 0.5) {
-                parts.push(`halved physical threats via Burn (${mon.events.burnBlocks.toFixed(1)}% prevented)`);
+                parts.push(`halved physical threats via Burn (${mon.events.burnBlocks.toFixed(1)}% saved for allies)`);
             }
             if (mon.events.teammateHeals > 0.5) {
                 parts.push(`restored ${mon.events.teammateHeals.toFixed(1)}% HP to teammates`);
@@ -830,6 +908,9 @@
             }
             if (mon.events.statChanges.size > 0) {
                 parts.push(`applied stat shifts (${Array.from(mon.events.statChanges).slice(0, 3).join(', ')})`);
+            }
+            if (mon.events.adverseTriggers.size > 0) {
+                parts.push(`penalized for ${Array.from(mon.events.adverseTriggers).join(' & ')}`);
             }
             if (mon.events.pivots > 0) {
                 parts.push(`pivoted ${mon.events.pivots}x for momentum`);
@@ -859,13 +940,14 @@
                 const displayName = mon.nickname !== mon.species 
                     ? `${mon.species} <span class="text-xs text-slate-400 font-normal">(${mon.nickname})</span>` 
                     : mon.species;
+                const scoreColor = mon.score >= 0 ? 'text-emerald-400' : 'text-rose-400';
 
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-slate-800/40 transition-colors';
                 tr.innerHTML = `
                     <td class="py-3.5 px-4 font-mono font-bold text-slate-400">#${idx + 1}</td>
                     <td class="py-3.5 px-4 font-bold text-slate-100">${displayName}</td>
-                    <td class="py-3.5 px-4 font-mono font-extrabold text-emerald-400">${mon.score.toFixed(1)}%</td>
+                    <td class="py-3.5 px-4 font-mono font-extrabold ${scoreColor}">${mon.score.toFixed(1)}%</td>
                     <td class="py-3.5 px-4 font-mono text-slate-300">${mon.turns}</td>
                     <td class="py-3.5 px-4 text-xs leading-relaxed">${formatTopMoves(mon.moves)}</td>
                     <td class="py-3.5 px-4 text-xs text-slate-300 leading-relaxed">${buildRoleSummary(mon)}</td>
