@@ -57,7 +57,7 @@
                     <h2 class="text-xs font-bold uppercase text-emerald-400 mb-3 tracking-wider">Zero Self-Attribution Rules</h2>
                     <ul class="space-y-1.5 text-xs text-slate-300">
                         <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>No Self-Padding:</strong> Self-heals, self-recoil, self-boosts, &amp; self-screens yield <strong>0%</strong> personal credit.</li>
-                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Adverse Triggers:</strong> Triggering enemy Weakness Policy, Defiant/Competitive, or Water Absorb deducts points.</li>
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>External Stat Shifts:</strong> Stat changes correctly track opponent-inflicted drops (e.g., Bitter Malice, Parting Shot).</li>
                         <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Item &amp; Barrier Disruption:</strong> Knock Off stripping, screen breaking, &amp; hazard removal award value.</li>
                         <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Ally Synergy:</strong> Teammate heals, Life-Debt splits, Helping Hand, &amp; screen saves credit the supporter.</li>
                     </ul>
@@ -531,6 +531,7 @@
                     const signed = tag === '-boost' ? `+${stages}` : `-${stages}`;
                     const fromPart = parts.find(p => p.startsWith('[from] '));
 
+                    // Strict Zero Self-Attribution: Only log stat shifts if applied by an external source (ally/opponent), ignoring self-buffs/self-lowering moves
                     if (species && roster[side][species] && lastAction.species !== species) {
                         roster[side][species].events.statChanges.add(`${stat.toUpperCase()} ${signed}`);
                     }
@@ -907,7 +908,7 @@
                 parts.push(`inflicted ${Array.from(mon.events.status).join('/')}`);
             }
             if (mon.events.statChanges.size > 0) {
-                parts.push(`applied stat shifts (${Array.from(mon.events.statChanges).slice(0, 3).join(', ')})`);
+                parts.push(`affected by external stat shifts (${Array.from(mon.events.statChanges).slice(0, 3).join(', ')})`);
             }
             if (mon.events.adverseTriggers.size > 0) {
                 parts.push(`penalized for ${Array.from(mon.events.adverseTriggers).join(' & ')}`);
