@@ -7,13 +7,13 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans min-h-screen p-6">
-    <div class="max-w-6xl mx-auto space-y-6">
+    <div class="max-w-7xl mx-auto space-y-6">
         
         <!-- Header -->
         <header class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-800 pb-4 gap-4">
             <div>
                 <h1 class="text-3xl font-extrabold tracking-tight text-emerald-400">PokéPercent Dashboard</h1>
-                <p class="text-sm text-slate-400 mt-1">Parses full Showdown .html replays or raw logs into net HP impact, signature moves, and role summaries.</p>
+                <p class="text-sm text-slate-400 mt-1">Full-spectrum HP attribution: Direct/Residual damage, Screens, Burn, Multipliers, Teammate Heals, Life-Debt, Hazard/Screen Removal &amp; Turn Control.</p>
             </div>
             <div class="bg-slate-900 px-4 py-2 rounded-lg border border-slate-800 text-xs font-mono text-emerald-300">
                 1 Point = 1% PokéPercent | Top Move Threshold: &lt;1.5x
@@ -42,12 +42,12 @@
             <!-- Specification Card -->
             <div class="bg-slate-900 p-5 rounded-xl border border-slate-800 shadow-lg flex flex-col justify-between">
                 <div>
-                    <h2 class="text-xs font-bold uppercase text-emerald-400 mb-3 tracking-wider">Tracking Logic</h2>
-                    <ul class="space-y-2 text-xs text-slate-300">
-                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>HTML Extraction:</strong> Reads <code class="text-emerald-300">.battle-log-data</code> automatically.</li>
-                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Healing Drains:</strong> Subtracts healed HP starting from the lowest contributor's slice first.</li>
-                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Signature Move(s):</strong> Shows #1 move, plus #2 if <code class="text-emerald-300">Top1 &lt; 1.5 × Top2</code>.</li>
-                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Role Summary:</strong> Auto-summarizes KOs, status/hazards, screens, and pivots.</li>
+                    <h2 class="text-xs font-bold uppercase text-emerald-400 mb-3 tracking-wider">Master Engine Coverage</h2>
+                    <ul class="space-y-1.5 text-xs text-slate-300">
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Past Damage:</strong> Lowest-contributor healing drains &amp; screen-shattering (Brick Break, Psychic Fangs, Defog).</li>
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Present Damage:</strong> Helping Hand, Weather/Terrain, Ally Debuffs, &amp; Speed/Turn-Denial 20% slices.</li>
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Future Damage:</strong> Hazards, Status, Life-Debt 50/50 splits on rescued allies, &amp; teammate heals.</li>
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Negated Damage:</strong> Reflect, Light Screen, Aurora Veil, Burn physical halving, &amp; Redirects/Wide Guard.</li>
                     </ul>
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-500 font-mono">
@@ -62,17 +62,17 @@
             <div class="bg-slate-900 rounded-xl border border-slate-800 shadow-lg overflow-hidden">
                 <div class="px-6 py-4 border-b border-slate-800 flex justify-between items-center bg-slate-900/80">
                     <h2 id="p1Header" class="text-lg font-bold text-emerald-400">Player 1</h2>
-                    <span id="p1Total" class="text-xs font-mono bg-slate-800 px-3 py-1 rounded text-emerald-300">Total: 0.0%</span>
+                    <span id="p1Total" class="text-xs font-mono bg-slate-800 px-3 py-1 rounded text-emerald-300">Team Total: 0.0%</span>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-sm">
                         <thead>
                             <tr class="bg-slate-950/60 text-slate-400 uppercase text-[11px] tracking-wider border-b border-slate-800">
                                 <th class="py-3 px-4 w-12">Rank</th>
-                                <th class="py-3 px-4 w-40">Pokémon</th>
+                                <th class="py-3 px-4 w-44">Pokémon</th>
                                 <th class="py-3 px-4 w-28">PokéPercent</th>
                                 <th class="py-3 px-4 w-20">Turns</th>
-                                <th class="py-3 px-4 w-56">Top Move(s)</th>
+                                <th class="py-3 px-4 w-60">Top Move(s)</th>
                                 <th class="py-3 px-4">Performance Summary</th>
                             </tr>
                         </thead>
@@ -85,17 +85,17 @@
             <div class="bg-slate-900 rounded-xl border border-slate-800 shadow-lg overflow-hidden">
                 <div class="px-6 py-4 border-b border-slate-800 flex justify-between items-center bg-slate-900/80">
                     <h2 id="p2Header" class="text-lg font-bold text-sky-400">Player 2</h2>
-                    <span id="p2Total" class="text-xs font-mono bg-slate-800 px-3 py-1 rounded text-sky-300">Total: 0.0%</span>
+                    <span id="p2Total" class="text-xs font-mono bg-slate-800 px-3 py-1 rounded text-sky-300">Team Total: 0.0%</span>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-sm">
                         <thead>
                             <tr class="bg-slate-950/60 text-slate-400 uppercase text-[11px] tracking-wider border-b border-slate-800">
                                 <th class="py-3 px-4 w-12">Rank</th>
-                                <th class="py-3 px-4 w-40">Pokémon</th>
+                                <th class="py-3 px-4 w-44">Pokémon</th>
                                 <th class="py-3 px-4 w-28">PokéPercent</th>
                                 <th class="py-3 px-4 w-20">Turns</th>
-                                <th class="py-3 px-4 w-56">Top Move(s)</th>
+                                <th class="py-3 px-4 w-60">Top Move(s)</th>
                                 <th class="py-3 px-4">Performance Summary</th>
                             </tr>
                         </thead>
@@ -108,6 +108,21 @@
     </div>
 
     <script>
+        const PHYSICAL_MOVES = new Set([
+            'Earthquake', 'Close Combat', 'Headlong Rush', 'Ice Fang', 'Crunch', 'Flare Blitz', 'Low Kick', 'Stone Edge',
+            'Waterfall', 'Liquidation', 'Flip Turn', 'U-turn', 'Knock Off', 'Flower Trick', 'Facade', 'Rock Slide',
+            'Heavy Slam', 'Body Press', 'Rapid Spin', 'Mortal Spin', 'Salt Cure', 'Sand Tomb', 'Brick Break',
+            'Psychic Fangs', 'Raging Bull', 'Sucker Punch', 'Extreme Speed', 'Iron Head', 'Play Rough', 'Outrage',
+            'Dragon Claw', 'Brave Bird', 'Acrobatics', 'Poltergeist', 'Shadow Sneak', 'Aqua Jet', 'Bullet Punch',
+            'Mach Punch', 'Ice Spinner', 'Triple Axel', 'Drain Punch', 'Wood Hammer', 'Grassy Glide', 'Ivy Cudgel',
+            'Kowtow Cleave', 'Population Bomb', 'Tera Blast', 'Wild Charge', 'Supercell Slam', 'High Horsepower'
+        ]);
+
+        const HAZARD_NAMES = new Set(['Stealth Rock', 'Spikes', 'Toxic Spikes', 'Sticky Web']);
+        const SCREEN_NAMES = new Set(['Reflect', 'Light Screen', 'Aurora Veil']);
+        const REDIRECT_MOVES = new Set(['Follow Me', 'Rage Powder', 'Spotlight']);
+        const TEAM_BLOCK_MOVES = new Set(['Wide Guard', 'Quick Guard', 'Mat Block', 'Crafty Shield']);
+
         function handleFileUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -120,7 +135,6 @@
         }
 
         function extractBattleLog(rawText) {
-            // Check if it's a Showdown HTML file containing <script type="text/plain" class="battle-log-data">
             const match = rawText.match(/<script[^>]*class=["']battle-log-data["'][^>]*>([\s\S]*?)<\/script>/i);
             if (match && match[1]) {
                 return match[1].replace(/\\\//g, '/');
@@ -153,21 +167,34 @@
 
             const players = { p1: 'Player 1', p2: 'Player 2' };
             let tier = 'Unknown Format';
+            let isDoubles = false;
 
-            // Data structures
-            // roster[side][species] = { species, nickname, score, turns, moves: {}, events: { kos: 0, status: [], hazards: [], screens: [], pivots: 0, heals: 0 } }
             const roster = { p1: {}, p2: {} };
-            const activeSlot = {};      // e.g., 'p1a' -> 'Hatterene'
-            const currentHp = {};       // e.g., 'p1a' -> 100
-            const damageLedger = {};    // e.g., 'p1:Hatterene' -> [ { attackerSide, attackerSpecies, sourceMove, amount } ]
-            const statusInflicter = {}; // e.g., 'p1:Hatterene' -> { side, species, move }
-            const residualSource = {};  // e.g., 'p1:Hatterene:Salt Cure' -> { side, species, move }
-            const hazards = { p1: {}, p2: {} }; // side -> { 'Toxic Spikes': { side, species }, ... }
-            const weatherSetter = { side: null, species: null };
-            const pledgeSea = { p1: null, p2: null };
+            const activeSlot = {};       // slot -> species
+            const currentHp = {};        // slot -> float (0-100)
+            const monStatus = {};        // 'p1:Species' -> 'brn' | 'par' | 'psn' | 'tox' | 'frz' | 'slp'
+            const damageLedger = {};     // 'p1:Species' -> [ { attackerSide, attackerSpecies, sourceMove, amount } ]
+            const statusInflicter = {};  // 'p1:Species' -> { side, species, move }
+            const residualSource = {};   // 'p1:Species:Effect' -> { side, species, move }
+            const lifeDebt = {};         // 'p1:Species' -> { saviorSide, saviorSpecies, saviorMove }
 
-            let lastAction = { side: null, species: null, move: null };
-            let activeInTurn = new Set();
+            // Side-wide states
+            const hazards = { p1: {}, p2: {} }; // side -> { hazardName: { side, species, layers } }
+            const screens = { p1: {}, p2: {} }; // side -> { screenName: { side, species } }
+            const speedControl = { p1: null, p2: null }; // Tailwind / Trick Room
+            const pledgeSea = { p1: null, p2: null };
+            const pendingWish = {};              // slot -> { casterSide, casterSpecies, move }
+
+            // Field states
+            const weatherState = { type: null, side: null, species: null };
+            const terrainState = { type: null, side: null, species: null };
+
+            // Turn-scoped states
+            let helpingHand = {}; // targetSlot -> { helperSide, helperSpecies }
+            let redirectedBy = {}; // side -> { side, species, move }
+            let teamGuard = {};    // side -> { side, species, move }
+            let allyDefDebuff = {}; // 'p1:Species' -> { debufferSide, debufferSpecies, move, factor }
+            let lastAction = { side: null, species: null, move: null, slot: null, targets: [] };
 
             function ensureMon(side, species, nickname = null) {
                 if (!roster[side][species]) {
@@ -177,7 +204,23 @@
                         score: 0,
                         turns: 0,
                         moves: {},
-                        events: { kos: 0, status: new Set(), hazards: new Set(), screens: new Set(), pivots: 0, weather: false }
+                        events: {
+                            kos: 0,
+                            status: new Set(),
+                            hazards: new Set(),
+                            hazardRemoval: new Set(),
+                            screens: new Set(),
+                            screenBreaks: new Set(),
+                            screenBlocks: 0,
+                            burnBlocks: 0,
+                            teammateHeals: 0,
+                            assists: new Set(),
+                            redirects: 0,
+                            pivots: 0,
+                            weather: false,
+                            terrain: false,
+                            statChanges: new Set()
+                        }
                     };
                 }
                 if (nickname && nickname !== species) {
@@ -187,7 +230,7 @@
             }
 
             function addCredit(side, species, moveName, amount, targetKey = null) {
-                if (!side || !species || amount <= 0) return;
+                if (!side || !species || amount <= 0.001) return;
                 const mon = ensureMon(side, species);
                 mon.score += amount;
                 const cleanMove = moveName || 'Indirect / Residual';
@@ -205,13 +248,12 @@
             }
 
             function applyHealingDeduction(targetKey, healAmount) {
-                if (!damageLedger[targetKey] || healAmount <= 0) return;
-                // Sort slices from lowest individual contributor first
+                if (!damageLedger[targetKey] || healAmount <= 0.001) return;
                 damageLedger[targetKey].sort((a, b) => a.amount - b.amount);
                 let remaining = healAmount;
                 for (let slice of damageLedger[targetKey]) {
-                    if (remaining <= 0) break;
-                    if (slice.amount <= 0) continue;
+                    if (remaining <= 0.001) break;
+                    if (slice.amount <= 0.001) continue;
                     const deduct = Math.min(slice.amount, remaining);
                     slice.amount -= deduct;
                     remaining -= deduct;
@@ -227,7 +269,6 @@
             }
 
             function parseSlot(slotStr) {
-                // e.g. "p1a: Hatterene" -> { slot: 'p1a', side: 'p1', nick: 'Hatterene' }
                 const [slotPart, ...nickParts] = slotStr.split(':');
                 const slot = slotPart.trim();
                 const side = slot.slice(0, 2);
@@ -235,12 +276,26 @@
                 return { slot, side, nick };
             }
 
+            function isPhysicalMove(moveName) {
+                if (!moveName) return false;
+                return PHYSICAL_MOVES.has(moveName);
+            }
+
+            function hasActiveScreen(side, isPhys) {
+                if (screens[side]['Aurora Veil']) return screens[side]['Aurora Veil'];
+                if (isPhys && screens[side]['Reflect']) return screens[side]['Reflect'];
+                if (!isPhys && screens[side]['Light Screen']) return screens[side]['Light Screen'];
+                return null;
+            }
+
             lines.forEach(line => {
                 const parts = line.split('|');
                 if (parts.length < 2) return;
                 const tag = parts[1];
 
-                if (tag === 'player' && parts[3]) {
+                if (tag === 'gametype' && parts[2] === 'doubles') {
+                    isDoubles = true;
+                } else if (tag === 'player' && parts[3]) {
                     players[parts[2]] = parts[3];
                 } else if (tag === 'tier' && parts[2]) {
                     tier = parts[2];
@@ -249,7 +304,9 @@
                     const species = parts[3].split(',')[0].trim();
                     ensureMon(side, species);
                 } else if (tag === 'turn') {
-                    // Credit turns active for all mons on field at turn start
+                    helpingHand = {};
+                    redirectedBy = {};
+                    teamGuard = {};
                     Object.entries(activeSlot).forEach(([slot, species]) => {
                         const side = slot.slice(0, 2);
                         if (species && roster[side][species]) {
@@ -258,6 +315,12 @@
                     });
                 } else if (tag === 'switch' || tag === 'drag' || tag === 'replace') {
                     const { slot, side, nick } = parseSlot(parts[2]);
+                    const oldSpecies = activeSlot[slot];
+                    if (oldSpecies) {
+                        // Reset life-debt when switching out (per-life rule)
+                        delete lifeDebt[`${side}:${oldSpecies}`];
+                        delete allyDefDebuff[`${side}:${oldSpecies}`];
+                    }
                     const species = parts[3].split(',')[0].trim();
                     const hp = parseHpPercent(parts[4]);
                     activeSlot[slot] = species;
@@ -269,42 +332,180 @@
                     const { slot, side } = parseSlot(parts[2]);
                     const moveName = parts[3].trim();
                     const species = activeSlot[slot];
-                    lastAction = { side, species, move: moveName };
+                    const targetRaw = parts[4] || '';
+                    const targetParsed = targetRaw.includes(':') ? parseSlot(targetRaw) : null;
+
+                    lastAction = {
+                        side,
+                        species,
+                        move: moveName,
+                        slot,
+                        targetSlot: targetParsed ? targetParsed.slot : null
+                    };
 
                     if (species && roster[side][species]) {
-                        if (['U-turn', 'Volt Switch', 'Flip Turn', 'Chilly Reception', 'Parting Shot', 'Teleport'].includes(moveName)) {
-                            roster[side][species].events.pivots += 1;
+                        const mon = roster[side][species];
+                        if (['U-turn', 'Volt Switch', 'Flip Turn', 'Chilly Reception', 'Parting Shot', 'Teleport', 'Baton Pass', 'Shed Tail'].includes(moveName)) {
+                            mon.events.pivots += 1;
                         }
-                        if (['Aurora Veil', 'Reflect', 'Light Screen'].includes(moveName)) {
-                            roster[side][species].events.screens.add(moveName);
+                        if (REDIRECT_MOVES.has(moveName)) {
+                            redirectedBy[side] = { side, species, move: moveName };
+                            mon.events.redirects += 1;
                         }
+                        if (TEAM_BLOCK_MOVES.has(moveName)) {
+                            teamGuard[side] = { side, species, move: moveName };
+                        }
+                        if (moveName === 'Wish') {
+                            pendingWish[slot] = { casterSide: side, casterSpecies: species, move: 'Wish' };
+                        }
+                    }
+                } else if (tag === '-singleturn') {
+                    const { slot, side } = parseSlot(parts[2]);
+                    const effect = parts[3].replace('move: ', '').trim();
+                    const species = activeSlot[slot];
+                    if (effect === 'Helping Hand' && lastAction.side === side && lastAction.species) {
+                        helpingHand[slot] = { helperSide: lastAction.side, helperSpecies: lastAction.species };
+                        roster[lastAction.side][lastAction.species].events.assists.add('Helping Hand');
+                    } else if (REDIRECT_MOVES.has(effect) && species) {
+                        redirectedBy[side] = { side, species, move: effect };
+                    } else if (TEAM_BLOCK_MOVES.has(effect) && species) {
+                        teamGuard[side] = { side, species, move: effect };
                     }
                 } else if (tag === '-weather') {
                     const weatherName = parts[2];
                     const ofPart = parts.find(p => p.startsWith('[of] '));
-                    if (ofPart && weatherName !== 'none') {
+                    if (weatherName === 'none') {
+                        weatherState.type = null;
+                    } else if (ofPart) {
                         const { slot, side } = parseSlot(ofPart.replace('[of] ', ''));
                         const species = activeSlot[slot];
-                        weatherSetter.side = side;
-                        weatherSetter.species = species;
+                        weatherState.type = weatherName;
+                        weatherState.side = side;
+                        weatherState.species = species;
                         if (species && roster[side][species]) {
                             roster[side][species].events.weather = true;
                         }
                     }
+                } else if (tag === '-fieldstart') {
+                    const fieldRaw = parts[2].replace('move: ', '').trim();
+                    const ofPart = parts.find(p => p.startsWith('[of] '));
+                    let setterSide = lastAction.side;
+                    let setterSpecies = lastAction.species;
+                    if (ofPart) {
+                        const parsed = parseSlot(ofPart.replace('[of] ', ''));
+                        setterSide = parsed.side;
+                        setterSpecies = activeSlot[parsed.slot];
+                    }
+                    if (fieldRaw.includes('Terrain') && setterSide && setterSpecies) {
+                        terrainState.type = fieldRaw;
+                        terrainState.side = setterSide;
+                        terrainState.species = setterSpecies;
+                        roster[setterSide][setterSpecies].events.terrain = true;
+                    } else if (fieldRaw === 'Trick Room' && setterSide && setterSpecies) {
+                        speedControl[setterSide] = { side: setterSide, species: setterSpecies, move: 'Trick Room' };
+                        roster[setterSide][setterSpecies].events.assists.add('Trick Room');
+                    }
+                } else if (tag === '-fieldend') {
+                    const fieldRaw = parts[2].replace('move: ', '').trim();
+                    if (fieldRaw.includes('Terrain')) terrainState.type = null;
+                    if (fieldRaw === 'Trick Room') {
+                        speedControl.p1 = null;
+                        speedControl.p2 = null;
+                    }
                 } else if (tag === '-sidestart') {
                     const side = parts[2].split(':')[0].trim();
-                    const hazardName = parts[3].replace('move: ', '').trim();
-                    if (hazardName === 'Fire Pledge') {
+                    const condName = parts[3].replace('move: ', '').trim();
+                    const oppSide = side === 'p1' ? 'p2' : 'p1';
+
+                    if (condName === 'Fire Pledge') {
                         pledgeSea[side] = { side: lastAction.side, species: lastAction.species, move: 'Fire/Grass Pledge' };
-                    } else if (lastAction.side && lastAction.species) {
-                        hazards[side][hazardName] = { side: lastAction.side, species: lastAction.species, move: hazardName };
-                        roster[lastAction.side][lastAction.species].events.hazards.add(hazardName);
+                    } else if (HAZARD_NAMES.has(condName) && lastAction.side && lastAction.species) {
+                        const prevLayers = hazards[side][condName]?.layers || 0;
+                        hazards[side][condName] = { side: lastAction.side, species: lastAction.species, move: condName, layers: prevLayers + 1 };
+                        roster[lastAction.side][lastAction.species].events.hazards.add(condName);
+                    } else if (SCREEN_NAMES.has(condName) && lastAction.side && lastAction.species) {
+                        screens[side][condName] = { side: lastAction.side, species: lastAction.species, move: condName };
+                        roster[lastAction.side][lastAction.species].events.screens.add(condName);
+                    } else if (condName === 'Tailwind' && lastAction.side && lastAction.species) {
+                        speedControl[side] = { side: lastAction.side, species: lastAction.species, move: 'Tailwind' };
+                        roster[lastAction.side][lastAction.species].events.assists.add('Tailwind');
+                    }
+                } else if (tag === '-sideend') {
+                    const side = parts[2].split(':')[0].trim();
+                    const condName = parts[3].replace('move: ', '').trim();
+                    const ofPart = parts.find(p => p.startsWith('[of] '));
+
+                    let removerSide = lastAction.side;
+                    let removerSpecies = lastAction.species;
+                    let removerMove = lastAction.move;
+                    if (ofPart) {
+                        const parsed = parseSlot(ofPart.replace('[of] ', ''));
+                        removerSide = parsed.side;
+                        removerSpecies = activeSlot[parsed.slot];
+                    }
+
+                    // 1. Hazard Removal credit (future damage prevented)
+                    if (HAZARD_NAMES.has(condName) && hazards[side][condName]) {
+                        delete hazards[side][condName];
+                        if (removerSide === side && removerSpecies && roster[removerSide][removerSpecies]) {
+                            const mon = roster[removerSide][removerSpecies];
+                            mon.events.hazardRemoval.add(`${condName} (${removerMove || 'Clear'})`);
+                            // Award hazard-prevention value: 12.5% per cleared hazard type
+                            addCredit(removerSide, removerSpecies, `${removerMove || 'Hazard Clear'} (Hazards Cleared)`, 12.5);
+                        }
+                    }
+
+                    // 2. Screen Breaking credit (future damage enabled by shattering opponent screens)
+                    if (SCREEN_NAMES.has(condName) && screens[side][condName]) {
+                        delete screens[side][condName];
+                        if (removerSide && removerSide !== side && removerSpecies && roster[removerSide][removerSpecies]) {
+                            const mon = roster[removerSide][removerSpecies];
+                            mon.events.screenBreaks.add(`${condName} (${removerMove || 'Break'})`);
+                            // Award screen-shatter value: 15% per shattered screen
+                            addCredit(removerSide, removerSpecies, `${removerMove || 'Screen Break'} (Shattered ${condName})`, 15.0);
+                        }
+                    }
+
+                    if (condName === 'Tailwind') {
+                        speedControl[side] = null;
+                    }
+                } else if (tag === '-boost' || tag === '-unboost') {
+                    const { slot, side } = parseSlot(parts[2]);
+                    const species = activeSlot[slot];
+                    const stat = parts[3];
+                    const stages = parseInt(parts[4] || '1', 10);
+                    const signed = tag === '-boost' ? `+${stages}` : `-${stages}`;
+
+                    if (species && roster[side][species]) {
+                        roster[side][species].events.statChanges.add(`${stat.toUpperCase()} ${signed}`);
+                    }
+
+                    // Track opponent defense drops caused by an ally (enabler multiplier for future hits)
+                    if (tag === '-unboost' && (stat === 'def' || stat === 'spd') && lastAction.side && lastAction.side !== side && lastAction.species) {
+                        const targetKey = `${side}:${species}`;
+                        const mult = stages >= 2 ? 2.0 : 1.5;
+                        allyDefDebuff[targetKey] = {
+                            debufferSide: lastAction.side,
+                            debufferSpecies: lastAction.species,
+                            move: lastAction.move,
+                            factor: mult
+                        };
                     }
                 } else if (tag === '-activate') {
                     const { slot, side } = parseSlot(parts[2]);
                     const targetSpecies = activeSlot[slot];
                     const effect = parts[3].replace('move: ', '').trim();
                     const ofPart = parts.find(p => p.startsWith('[of] '));
+
+                    // Wide Guard / Quick Guard / Mat Block negating incoming damage
+                    if (TEAM_BLOCK_MOVES.has(effect) && teamGuard[side] && targetSpecies) {
+                        const guard = teamGuard[side];
+                        if (guard.species !== targetSpecies) {
+                            // Prevented ~25% spread/priority damage on teammate
+                            addCredit(guard.side, guard.species, `${guard.move} (Blocked Hit)`, 25.0);
+                        }
+                    }
+
                     if (ofPart && targetSpecies) {
                         const src = parseSlot(ofPart.replace('[of] ', ''));
                         const srcSpecies = activeSlot[src.slot];
@@ -330,14 +531,30 @@
                     const targetSpecies = activeSlot[slot];
                     const statusType = parts[3].trim();
                     const targetKey = `${side}:${targetSpecies}`;
+                    monStatus[targetKey] = statusType;
 
-                    // Check if status came from Toxic Spikes or last move
                     if (hazards[side]['Toxic Spikes'] && (statusType === 'psn' || statusType === 'tox')) {
                         const hz = hazards[side]['Toxic Spikes'];
                         statusInflicter[targetKey] = { side: hz.side, species: hz.species, move: 'Toxic Spikes' };
                     } else if (lastAction.side && lastAction.species && lastAction.side !== side) {
                         statusInflicter[targetKey] = { side: lastAction.side, species: lastAction.species, move: lastAction.move };
                         roster[lastAction.side][lastAction.species].events.status.add(statusType.toUpperCase());
+                    }
+                } else if (tag === '-curestatus') {
+                    const { slot, side } = parseSlot(parts[2]);
+                    const targetSpecies = activeSlot[slot];
+                    delete monStatus[`${side}:${targetSpecies}`];
+                } else if (tag === 'cant') {
+                    // Full paralysis, freeze, sleep turn denial
+                    const { slot, side } = parseSlot(parts[2]);
+                    const targetSpecies = activeSlot[slot];
+                    const reason = parts[3];
+                    const targetKey = `${side}:${targetSpecies}`;
+                    if ((reason === 'par' || reason === 'frz' || reason === 'slp') && statusInflicter[targetKey]) {
+                        const inf = statusInflicter[targetKey];
+                        if (inf.side !== side) {
+                            roster[inf.side][inf.species].events.assists.add(`Turn Denial (${reason.toUpperCase()})`);
+                        }
                     }
                 } else if (tag === '-damage') {
                     const { slot, side } = parseSlot(parts[2]);
@@ -349,7 +566,7 @@
                     const dmg = Math.max(0, prevHp - newHp);
                     currentHp[slot] = newHp;
 
-                    if (dmg <= 0) return;
+                    if (dmg <= 0.001) return;
 
                     const targetKey = `${side}:${targetSpecies}`;
                     const fromPart = parts.find(p => p.startsWith('[from] '));
@@ -357,17 +574,112 @@
 
                     if (!fromPart) {
                         // Direct move hit
-                        if (lastAction.side && lastAction.species && lastAction.side !== side) {
-                            addCredit(lastAction.side, lastAction.species, lastAction.move, dmg, targetKey);
+                        const attSide = lastAction.side;
+                        const attSpecies = lastAction.species;
+                        const attSlot = lastAction.slot;
+                        const moveName = lastAction.move;
+
+                        if (!attSide || !attSpecies || attSide === side) return;
+
+                        const attackerKey = `${attSide}:${attSpecies}`;
+                        const phys = isPhysicalMove(moveName);
+
+                        // 1. Check Damage Prevented by Screens or Burn on the defender
+                        const activeScr = hasActiveScreen(side, phys);
+                        if (activeScr && activeScr.species !== targetSpecies) {
+                            // Screens reduce damage by 0.5x in Singles, 0.667x (2/3) in Doubles -> prevented = D * (1/mult - 1)
+                            const mult = isDoubles ? (2 / 3) : 0.5;
+                            const prevented = dmg * ((1 / mult) - 1);
+                            addCredit(activeScr.side, activeScr.species, `${activeScr.move} (Damage Prevented)`, prevented);
+                            roster[activeScr.side][activeScr.species].events.screenBlocks += prevented;
                         }
+
+                        if (phys && monStatus[attackerKey] === 'brn' && moveName !== 'Facade') {
+                            const burnInf = statusInflicter[attackerKey];
+                            if (burnInf && burnInf.side === side && burnInf.species !== targetSpecies) {
+                                // Burn halves physical damage -> prevented equals actual damage D
+                                addCredit(burnInf.side, burnInf.species, `${burnInf.move} (Burn Damage Prevented)`, dmg);
+                                roster[burnInf.side][burnInf.species].events.burnBlocks += dmg;
+                            }
+                        }
+
+                        // Redirect credit if defender absorbed an attack aimed away from a teammate via Follow Me / Rage Powder
+                        if (redirectedBy[side] && redirectedBy[side].species === targetSpecies) {
+                            // Redirector prevented ~50% lethal splash/focus on partner
+                            addCredit(side, targetSpecies, `${redirectedBy[side].move} (Redirect Tank)`, dmg * 0.5);
+                        }
+
+                        // 2. Order of Operations for Present & Future Damage Attribution
+                        let remainingPool = dmg;
+
+                        // Step A: Multiplier Slice (Helping Hand = 1.5x, Weather/Terrain = 1.5x or 1.3x, Ally Def Debuff)
+                        if (helpingHand[attSlot] && helpingHand[attSlot].helperSpecies !== attSpecies) {
+                            const hh = helpingHand[attSlot];
+                            const mult = 1.5;
+                            const enablerSlice = dmg * (1 - (1 / mult));
+                            remainingPool -= enablerSlice;
+                            addCredit(hh.helperSide, hh.helperSpecies, 'Helping Hand (Assist)', enablerSlice, targetKey);
+                        } else if (allyDefDebuff[targetKey] && allyDefDebuff[targetKey].debufferSide === attSide && allyDefDebuff[targetKey].debufferSpecies !== attSpecies) {
+                            const deb = allyDefDebuff[targetKey];
+                            const enablerSlice = dmg * (1 - (1 / deb.factor));
+                            remainingPool -= enablerSlice;
+                            addCredit(deb.debufferSide, deb.debufferSpecies, `${deb.move} (Def Drop Assist)`, enablerSlice, targetKey);
+                        } else if (weatherState.type && weatherState.side === attSide && weatherState.species !== attSpecies) {
+                            const sunBoost = weatherState.type === 'SunnyDay' && ['Flamethrower', 'Flare Blitz', 'Fire Pledge', 'Heat Wave', 'Overheat', 'Sacred Fire'].includes(moveName);
+                            const rainBoost = weatherState.type === 'RainDance' && ['Waterfall', 'Liquidation', 'Flip Turn', 'Surf', 'Hydro Pump', 'Wave Crash', 'Origin Pulse'].includes(moveName);
+                            if (sunBoost || rainBoost) {
+                                const mult = 1.5;
+                                const enablerSlice = dmg * (1 - (1 / mult));
+                                remainingPool -= enablerSlice;
+                                addCredit(weatherState.side, weatherState.species, `${weatherState.type} (Weather Boost)`, enablerSlice, targetKey);
+                            }
+                        } else if (terrainState.type && terrainState.side === attSide && terrainState.species !== attSpecies) {
+                            const psyBoost = terrainState.type === 'Psychic Terrain' && ['Psychic', 'Expanding Force', 'Psyshock'].includes(moveName);
+                            const grassBoost = terrainState.type === 'Grassy Terrain' && ['Grassy Glide', 'Giga Drain', 'Wood Hammer', 'Flower Trick'].includes(moveName);
+                            const elecBoost = terrainState.type === 'Electric Terrain' && ['Thunderbolt', 'Wild Charge', 'Rising Voltage', 'Electro Drift'].includes(moveName);
+                            if (psyBoost || grassBoost || elecBoost) {
+                                const mult = 1.3;
+                                const enablerSlice = dmg * (1 - (1 / mult));
+                                remainingPool -= enablerSlice;
+                                addCredit(terrainState.side, terrainState.species, `${terrainState.type} (Terrain Boost)`, enablerSlice, targetKey);
+                            }
+                        }
+
+                        // Step B: Speed / Turn-Denial Control Slice (20% of total damage pool)
+                        const sc = speedControl[attSide];
+                        const targetStatus = monStatus[targetKey];
+                        if (sc && sc.species !== attSpecies) {
+                            const speedSlice = dmg * 0.20;
+                            remainingPool -= speedSlice;
+                            addCredit(sc.side, sc.species, `${sc.move} (Speed Control)`, speedSlice, targetKey);
+                        } else if ((targetStatus === 'par' || targetStatus === 'frz' || targetStatus === 'slp') && statusInflicter[targetKey]) {
+                            const inf = statusInflicter[targetKey];
+                            if (inf.side === attSide && inf.species !== attSpecies) {
+                                const speedSlice = dmg * 0.20;
+                                remainingPool -= speedSlice;
+                                addCredit(inf.side, inf.species, `${inf.move} (${targetStatus.toUpperCase()} Control)`, speedSlice, targetKey);
+                            }
+                        }
+
+                        // Step C: Life-Debt 50/50 Split if attacker only survived due to a teammate's heal/screen
+                        if (lifeDebt[attackerKey] && lifeDebt[attackerKey].saviorSpecies !== attSpecies) {
+                            const savior = lifeDebt[attackerKey];
+                            const half = remainingPool * 0.5;
+                            addCredit(attSide, attSpecies, moveName, half, targetKey);
+                            addCredit(savior.saviorSide, savior.saviorSpecies, `${savior.saviorMove} (Life-Debt Assist)`, half, targetKey);
+                        } else {
+                            addCredit(attSide, attSpecies, moveName, remainingPool, targetKey);
+                        }
+
                     } else {
+                        // Residual / Hazard / Item / Weather damage
                         const sourceRaw = fromPart.replace('[from] ', '').trim();
                         if (sourceRaw === 'psn' || sourceRaw === 'tox' || sourceRaw === 'brn') {
                             const inf = statusInflicter[targetKey];
                             if (inf) addCredit(inf.side, inf.species, `${inf.move} (${sourceRaw.toUpperCase()})`, dmg, targetKey);
-                        } else if (sourceRaw === 'Sandstorm' || sourceRaw === 'Hail') {
-                            if (weatherSetter.side && weatherSetter.species && weatherSetter.side !== side) {
-                                addCredit(weatherSetter.side, weatherSetter.species, `${sourceRaw} Chip`, dmg, targetKey);
+                        } else if (sourceRaw === 'Sandstorm' || sourceRaw === 'Hail' || sourceRaw === 'Snow') {
+                            if (weatherState.side && weatherState.species && weatherState.side !== side) {
+                                addCredit(weatherState.side, weatherState.species, `${sourceRaw} Chip`, dmg, targetKey);
                             }
                         } else if (sourceRaw.startsWith('item: Rocky Helmet') && ofPart) {
                             const holder = parseSlot(ofPart.replace('[of] ', ''));
@@ -377,7 +689,6 @@
                             const ps = pledgeSea[side];
                             addCredit(ps.side, ps.species, 'Sea of Fire (Pledge)', dmg, targetKey);
                         } else {
-                            // Trapping / Salt Cure / Leech Seed / Hazards
                             const cleanEffect = sourceRaw.replace('move: ', '');
                             const res = residualSource[`${side}:${targetSpecies}:${cleanEffect}`] || hazards[side][cleanEffect];
                             if (res) {
@@ -395,15 +706,54 @@
                     const healed = Math.max(0, newHp - prevHp);
                     currentHp[slot] = newHp;
 
-                    if (healed > 0) {
-                        applyHealingDeduction(`${side}:${targetSpecies}`, healed);
+                    const targetKey = `${side}:${targetSpecies}`;
+                    const fromPart = parts.find(p => p.startsWith('[from] '));
+                    const ofPart = parts.find(p => p.startsWith('[of] '));
+
+                    if (healed > 0.001) {
+                        // Deduct healed HP from opponent's damage ledger (lowest contributor first)
+                        applyHealingDeduction(targetKey, healed);
+
+                        // Check if healed by a TEAMMATE (Wish, Heal Pulse, Pollen Puff, Floral Healing, Lunar Blessing, Jungle Healing, Life Dew)
+                        let healerSide = null;
+                        let healerSpecies = null;
+                        let healMove = null;
+
+                        if (fromPart && fromPart.includes('move: Wish') && pendingWish[slot]) {
+                            healerSide = pendingWish[slot].casterSide;
+                            healerSpecies = pendingWish[slot].casterSpecies;
+                            healMove = 'Wish';
+                            delete pendingWish[slot];
+                        } else if (ofPart) {
+                            const parsed = parseSlot(ofPart.replace('[of] ', ''));
+                            healerSide = parsed.side;
+                            healerSpecies = activeSlot[parsed.slot];
+                            healMove = fromPart ? fromPart.replace('[from] move: ', '').replace('[from] ', '') : lastAction.move;
+                        } else if (lastAction.side === side && ['Heal Pulse', 'Pollen Puff', 'Floral Healing', 'Life Dew', 'Lunar Blessing', 'Jungle Healing', 'Lunar Dance', 'Healing Wish'].includes(lastAction.move)) {
+                            healerSide = lastAction.side;
+                            healerSpecies = lastAction.species;
+                            healMove = lastAction.move;
+                        }
+
+                        if (healerSide === side && healerSpecies && healerSpecies !== targetSpecies) {
+                            // Teammate healed an ally! Credit ally-support value + trigger Life-Debt if ally was in lethal range (<35% HP)
+                            addCredit(healerSide, healerSpecies, `${healMove} (Ally Heal)`, healed * 0.5);
+                            roster[healerSide][healerSpecies].events.teammateHeals += healed;
+                            if (prevHp <= 35) {
+                                lifeDebt[targetKey] = {
+                                    saviorSide: healerSide,
+                                    saviorSpecies: healerSpecies,
+                                    saviorMove: healMove
+                                };
+                            }
+                        }
                     }
                 } else if (tag === 'faint') {
                     const { slot, side } = parseSlot(parts[2]);
                     const faintedSpecies = activeSlot[slot];
                     const targetKey = `${side}:${faintedSpecies}`;
-                    // Lock in remaining ledger by clearing future healing eligibility
                     delete damageLedger[targetKey];
+                    delete lifeDebt[targetKey];
 
                     if (lastAction.side && lastAction.species && lastAction.side !== side) {
                         roster[lastAction.side][lastAction.species].events.kos += 1;
@@ -424,7 +774,7 @@
                 .sort((a, b) => b[1] - a[1]);
 
             if (entries.length === 0) {
-                return '<span class="text-slate-500 italic">None (0% damage)</span>';
+                return '<span class="text-slate-500 italic">None (0% net impact)</span>';
             }
 
             const [top1Name, top1Val] = entries[0];
@@ -432,7 +782,7 @@
 
             if (entries.length > 1) {
                 const [top2Name, top2Val] = entries[1];
-                // Show 2nd top move if top1 is LESS than 1.5x more than top2
+                // Display 2nd top move if top move is less than 1.5x more than the 2nd top move
                 if (top1Val < 1.5 * top2Val) {
                     output += `<br><span class="text-slate-300">${top2Name}</span> <span class="text-slate-400">(${top2Val.toFixed(1)}%)</span>`;
                 }
@@ -443,27 +793,51 @@
         function buildRoleSummary(mon) {
             const parts = [];
             if (mon.events.kos > 0) {
-                parts.push(`Secured ${mon.events.kos} KO${mon.events.kos > 1 ? 's' : ''}`);
+                parts.push(`secured ${mon.events.kos} KO${mon.events.kos > 1 ? 's' : ''}`);
             }
-            if (mon.events.weather) {
-                parts.push('set weather pressure');
+            if (mon.events.screenBreaks.size > 0) {
+                parts.push(`shattered opposing ${Array.from(mon.events.screenBreaks).join(' & ')}`);
+            }
+            if (mon.events.hazardRemoval.size > 0) {
+                parts.push(`cleared ${Array.from(mon.events.hazardRemoval).join(' & ')}`);
             }
             if (mon.events.hazards.size > 0) {
                 parts.push(`deployed ${Array.from(mon.events.hazards).join(' & ')}`);
             }
             if (mon.events.screens.size > 0) {
-                parts.push(`mitigated damage with ${Array.from(mon.events.screens).join(' & ')}`);
+                parts.push(`set ${Array.from(mon.events.screens).join(' & ')} (${mon.events.screenBlocks.toFixed(1)}% prevented)`);
+            }
+            if (mon.events.burnBlocks > 0.5) {
+                parts.push(`halved physical threats via Burn (${mon.events.burnBlocks.toFixed(1)}% prevented)`);
+            }
+            if (mon.events.teammateHeals > 0.5) {
+                parts.push(`restored ${mon.events.teammateHeals.toFixed(1)}% HP to teammates`);
+            }
+            if (mon.events.assists.size > 0) {
+                parts.push(`enabled damage with ${Array.from(mon.events.assists).join(' & ')}`);
+            }
+            if (mon.events.redirects > 0) {
+                parts.push(`absorbed hits via redirection (${mon.events.redirects}x)`);
+            }
+            if (mon.events.weather) {
+                parts.push('controlled weather');
+            }
+            if (mon.events.terrain) {
+                parts.push('set terrain');
             }
             if (mon.events.status.size > 0) {
                 parts.push(`inflicted ${Array.from(mon.events.status).join('/')}`);
+            }
+            if (mon.events.statChanges.size > 0) {
+                parts.push(`applied stat shifts (${Array.from(mon.events.statChanges).slice(0, 3).join(', ')})`);
             }
             if (mon.events.pivots > 0) {
                 parts.push(`pivoted ${mon.events.pivots}x for momentum`);
             }
 
             if (parts.length === 0) {
-                if (mon.score >= 40) return 'Applied direct offensive pressure and chipped opposing cores.';
-                if (mon.turns > 0) return 'Absorbed hits, pivoted, or provided defensive utility.';
+                if (mon.score >= 40) return 'Applied heavy direct offensive pressure and chipped opposing cores.';
+                if (mon.turns > 0) return 'Absorbed hits, switched defensively, or provided field presence.';
                 return 'Remained on the bench without entering battle.';
             }
 
