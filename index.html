@@ -13,7 +13,7 @@
         <header class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-800 pb-4 gap-4">
             <div>
                 <h1 class="text-3xl font-extrabold tracking-tight text-emerald-400">PokéPercent Dashboard</h1>
-                <p class="text-sm text-slate-400 mt-1">Zero Self-Attribution Engine: Direct/residual damage, screens, burn, item stripping, adverse triggers, teammate heals, Life-Debt, &amp; turn control.</p>
+                <p class="text-sm text-slate-400 mt-1">Zero Self-Attribution Engine: Direct/residual damage, screens, burn, item stripping, adverse triggers, teammate heals, Life-Debt, &amp; turn denial.</p>
             </div>
             <div class="bg-slate-900 px-4 py-2 rounded-lg border border-slate-800 text-xs font-mono text-emerald-300">
                 1 Point = 1% PokéPercent | Top 2 Move Threshold: ≥ 50%
@@ -57,7 +57,7 @@
                     <h2 class="text-xs font-bold uppercase text-emerald-400 mb-3 tracking-wider">Zero Self-Attribution Rules</h2>
                     <ul class="space-y-1.5 text-xs text-slate-300">
                         <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>No Self-Padding:</strong> Self-heals, self-recoil, self-boosts, &amp; self-screens yield <strong>0%</strong> personal credit.</li>
-                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>External Stat Shifts:</strong> Stat changes correctly track opponent-inflicted drops (e.g., Bitter Malice, Parting Shot).</li>
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Turn Denial Bonus:</strong> Full paralysis / status lockouts award the attacking side credit for the immobilized turn.</li>
                         <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Item &amp; Barrier Disruption:</strong> Knock Off stripping, screen breaking, &amp; hazard removal award value.</li>
                         <li class="flex items-start"><span class="text-emerald-400 mr-2">▪</span> <strong>Ally Synergy:</strong> Teammate heals, Life-Debt splits, Helping Hand, &amp; screen saves credit the supporter.</li>
                     </ul>
@@ -531,7 +531,6 @@
                     const signed = tag === '-boost' ? `+${stages}` : `-${stages}`;
                     const fromPart = parts.find(p => p.startsWith('[from] '));
 
-                    // Strict Zero Self-Attribution: Only log stat shifts if applied by an external source (ally/opponent), ignoring self-buffs/self-lowering moves
                     if (species && roster[side][species] && lastAction.species !== species) {
                         roster[side][species].events.statChanges.add(`${stat.toUpperCase()} ${signed}`);
                     }
@@ -621,11 +620,19 @@
                     const targetSpecies = activeSlot[slot];
                     const reason = parts[3];
                     const targetKey = `${side}:${targetSpecies}`;
-                    if ((reason === 'par' || reason === 'frz' || reason === 'slp') && statusInflicter[targetKey]) {
-                        const inf = statusInflicter[targetKey];
-                        if (inf.side !== side) {
-                            roster[inf.side][inf.species].events.assists.add(`Turn Denial (${reason.toUpperCase()})`);
-                        }
+                    
+                    // USER RULE: If a mon is unable to move (full para, sleep, freeze), 
+                    // award the opposing active Pokémon credit (half a standard turn value, e.g., 5.0 points)
+                    const opposingSide = side === 'p1' ? 'p2' : 'p1';
+                    // Find active mon on opposing side
+                    let oppSpecies = null;
+                    Object.entries(activeSlot).forEach(([sKey, sVal]) => {
+                        if (sKey.startsWith(opposingSide) && sVal) oppSpecies = sVal;
+                    });
+
+                    if (opposingSide && oppSpecies) {
+                        addCredit(opposingSide, oppSpecies, `Turn Denial (${reason.toUpperCase()})`, 5.0, targetKey, side, targetSpecies);
+                        roster[opposingSide][oppSpecies].events.assists.add(`Turn Denial (${reason.toUpperCase()})`);
                     }
                 } else if (tag === '-damage') {
                     const { slot, side } = parseSlot(parts[2]);
